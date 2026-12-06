@@ -1,0 +1,35 @@
+/* humans.txt */
+/* A file about the humans behind this site. */
+/* There's one. Everyone else is a box, a thumb or a giraffe. */
+
+/* TEAM */
+  Owner: Jeff
+  Known facts: His name is Jeff. That's the whole file.
+
+  Website: Jeff's website
+  Role: Played Jeff (Acts 1 to 6). Played itself (Acts 7 to 11).
+  Location: Below the footer
+
+  Thumb: The thumb
+  Role: Did everything they said
+  Status: Resting
+
+  Giraffe: A giraffe, about 18 feet tall
+  Role: Manager (Act 9 only. See Act 10.)
+
+/* THANKS */
+  You, for reading a file called humans.txt. Mostly robots read these.
+  The T. rex, for the six inches.
+  The CSS spec, for deciding an inch is 96 pixels and sticking with it.
+  The space bar, for doing a thumb's job on desktop.
+
+/* SITE */
+  Last update: Soon
+  Language: English (US)
+  Units: Inches, feet, miles, regret
+  Doctype: HTML5
+  Components: Boxes inside boxes
+  Cookies: None. Not one. Not ever.
+  Sound: None. Not a single beep.
+  Easter eggs: 25. You're in one.
+  Standards: The CSS spec. A strong sense of pacing.

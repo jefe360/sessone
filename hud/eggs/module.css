@@ -1,0 +1,44 @@
+/* hud/eggs/module.css · the eggs' one on-screen surface (eggs.md 0.4) and the fine-print ticker (E19).
+   Everything here is click-through. The certificate (E11) is styled by print.css and hidden on screen. */
+@layer hud {
+  .he-root {
+    --he-bg: #F4F7FB; --he-ink: #1A1F27; --he-rule: #DCE3EC;
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .he-root.is-night { --he-bg: #0F1426; --he-ink: #E6E4F0; --he-rule: #262C45; }
+  .he-root.is-dream { --he-bg: #FBF8F3; --he-ink: #111111; --he-rule: #111111; }
+
+  /* The toast: at most 272 x 60 CSS px, under 5% of a 390 x 844 viewport. Fades, never blinks. */
+  .he-toast {
+    position: absolute; left: 50%;
+    top: max(calc(env(safe-area-inset-top, 0px) + 56px), var(--he-top, 0px)); /* --he-top: set by dodge() */
+    box-sizing: border-box; width: max-content; max-width: min(272px, calc(100vw - 48px)); max-height: 60px;
+    padding: 7px 12px; overflow: hidden;
+    border: 1px solid var(--he-rule); border-radius: 12px;
+    background: var(--he-bg); color: var(--he-ink);
+    font: 500 16px/1.35 var(--f-body); text-align: center; text-wrap: balance;
+    opacity: 0; transform: translate(-50%, 6px);
+    transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out), top 250ms var(--ease-out);
+    pointer-events: none;
+  }
+  .he-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .he-toast__t { display: block; }
+  .he-root.is-reduced .he-toast { transform: translate(-50%, 0); transition: opacity 300ms linear, top 300ms linear; }
+
+  /* E19: 12px text scaled to 3px, so minimum-font-size settings can't enlarge it. Bottom-left;
+     the motion toggle lives top-left and the cookie banner bottom-center. */
+  .he-small {
+    position: absolute;
+    left: calc(env(safe-area-inset-left, 0px) + 8px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 2px);
+    pointer-events: none;
+  }
+  .he-small__t {
+    display: block; width: max-content; padding: 0 4px;
+    background: var(--he-bg); color: var(--he-ink); border-top: 1px solid var(--he-rule);
+    font: 400 12px/1.2 var(--f-body); white-space: nowrap;
+    transform: scale(.25); transform-origin: 0 100%;
+  }
+
+  .he-cert { display: none; }
+}

@@ -1,0 +1,43 @@
+/* hud/controls : the motion toggle. A quiet 36 px icon at the top left, a 44 px target, in the
+   act's own palette (bg, rule, muted), inside the HUD's top 84 px band. Its text label slides out
+   only on keyboard focus or for a moment after a tap. */
+@layer hud {
+  .hx {
+    --hx-bg: #F4F7FB; --hx-ink: #5E6673; --hx-ring: #DCE3EC;
+    position: relative; display: inline-flex; align-items: center; gap: 0;
+    height: 36px; min-width: 36px; padding: 0 8px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--hx-bg); color: var(--hx-ink); box-shadow: 0 0 0 1px var(--hx-ring);
+    font: 600 0.75rem/1 var(--f-body); letter-spacing: 0.01em; white-space: nowrap;
+    pointer-events: auto; -webkit-tap-highlight-color: transparent;
+    opacity: 0; transform: translateY(-4px);
+    transition: opacity .3s var(--ease-out), transform .3s var(--ease-out), background-color .3s, color .3s, box-shadow .3s;
+  }
+  .hx::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; }
+  .hx.is-on { opacity: 1; transform: none; }
+  .hx.is-reduced { transform: none; transition: opacity .45s ease-out, background-color .3s, color .3s, box-shadow .3s; }
+  .hx:active { transform: scale(.94); }
+  .hx:focus-visible { outline: 2px solid #2F5BD3; outline-offset: 3px; }
+  .hx[aria-pressed="true"] { background: var(--hx-ink); color: var(--hx-bg); box-shadow: 0 0 0 1px var(--hx-ink); }
+
+  /* The label: hidden in a zero-width box until focus or a tap. */
+  .hx-t { display: inline-block; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s var(--ease-out), opacity .2s, margin .3s; }
+  .hx:focus-visible .hx-t, .hx.is-told .hx-t { max-width: 9rem; margin-left: 7px; opacity: 1; }
+
+  /* The icon: a squiggle that lies flat when motion is reduced. */
+  .hx-icon { flex: none; overflow: visible; }
+  .hx-icon path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: opacity .3s; }
+  .hx-flat { opacity: 0; }
+  .hx[aria-pressed="true"] .hx-wave { opacity: 0; }
+  .hx[aria-pressed="true"] .hx-flat { opacity: 1; }
+
+  /* The act's palette, quietly (bible 2.1). */
+  .hx[data-act="2"] { --hx-bg: #EDF2F9; --hx-ink: #5E6673; --hx-ring: #D3DCE8; }
+  .hx[data-act="3"] { --hx-bg: #E5EDF8; --hx-ink: #5B6577; --hx-ring: #C9D6E8; }
+  .hx[data-act="4"] { --hx-bg: #D9E5F7; --hx-ink: #4A5874; --hx-ring: #B9CCE8; }
+  .hx[data-act="5"] { --hx-bg: #FFF8E1; --hx-ink: #111111; --hx-ring: #111111; }
+  .hx[data-act="6"] { --hx-bg: #E6E2DA; --hx-ink: #625D55; --hx-ring: #CFC9BE; }
+  .hx[data-act="7"] { --hx-bg: #0F1426; --hx-ink: #9095AD; --hx-ring: #262C45; }
+  .hx[data-act="8"] { --hx-bg: #161616; --hx-ink: #8C8C8C; --hx-ring: #333333; }
+  .hx[data-act="9"] { --hx-bg: #FBF8F3; --hx-ink: #111111; --hx-ring: rgba(17, 17, 17, .35); }
+  .hx[data-act="10"] { --hx-bg: #F4F7FB; --hx-ink: #5E6673; --hx-ring: #DCE3EC; }
+}

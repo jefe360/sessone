@@ -1,0 +1,136 @@
+/* hud/counter : the height counter pill, its caption bubble and the How I measure panel.
+   The mount (#hud-counter) is fixed top right in base.css and click-through; only the pill
+   (once tappable) and the open panel take pointer events. Looks follow the current act.
+   The HUD keeps to the top 84 px band (plus the safe-area inset): the motion toggle at the left
+   (44 px with its gap), the caption bubble left of the pill, 72 px tall at most (module.js fitSay). */
+@layer hud {
+  #hud-counter { left: calc(12px + env(safe-area-inset-left) + 48px); }
+
+  .hc {
+    --hc-bg: #FFFFFF; --hc-ink: #1A1F27; --hc-muted: #5E6673; --hc-line: #DCE3EC;
+    --hc-ring: 0 0 0 1px var(--hc-line);
+    --hc-shadow: var(--hc-ring), 0 3px 12px rgba(26, 31, 39, .10);
+    --hc-tape: #8EC5FF; --hc-band: #FFE9A8;
+    position: relative; display: flex; align-items: flex-start; justify-content: flex-end; gap: 8px;
+    opacity: 0; visibility: hidden;
+    transition: opacity .32s var(--ease-out), visibility 0s linear .32s;
+  }
+  .hc.is-on { opacity: 1; visibility: visible; transition: opacity .32s var(--ease-out), visibility 0s; }
+  .hc.is-cut { transition: none; }
+  .hc.is-bye { transition: opacity .6s var(--ease-io), visibility 0s linear .6s; }
+
+  .hc-move { flex: none; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 4px; transform-origin: 60% 30%; }
+  .hc.is-anim .hc-move { will-change: transform; }
+
+  /* The pill. 30 px to the eye, a 44 px target once it is a button. */
+  .hc-pill {
+    position: relative; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 30px; padding: 4px 11px 4px 7px; border: 0; border-radius: 999px;
+    background: var(--hc-bg); color: var(--hc-ink); box-shadow: var(--hc-shadow);
+    font: 650 0.78125rem/1.1 var(--f-body); font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+    white-space: nowrap; text-align: right; cursor: default; pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .25s, color .25s, box-shadow .25s, transform .12s var(--ease-out);
+  }
+  .hc-pill::after { content: ""; position: absolute; inset: -7px -6px; border-radius: 999px; }
+  .hc.is-tap .hc-pill { pointer-events: auto; cursor: pointer; }
+  .hc.is-tap .hc-pill:active { transform: scale(.95); }
+  .hc.is-tap .hc-pill[aria-expanded="true"] { box-shadow: var(--hc-shadow), 0 0 0 3px rgba(47, 91, 211, .25); }
+  .hc-pill:focus-visible { outline: 2px solid #2F5BD3; outline-offset: 3px; }
+  .hc-col { display: grid; justify-items: end; gap: 1px; }
+  .hc-ns { font: 600 0.625rem/1 var(--f-mono); color: var(--hc-muted); letter-spacing: 0; }
+
+  /* The little tape measure: its ticks slide one period per inch scrolled. */
+  .hc-tape { flex: none; width: 21px; height: 12px; overflow: visible; }
+  .hc-tape-case { fill: var(--hc-tape); stroke: var(--hc-ink); stroke-width: 1.1; }
+  .hc-tape-hub { fill: var(--hc-bg); stroke: var(--hc-ink); stroke-width: 1; }
+  .hc-tape-band { fill: var(--hc-band); stroke: var(--hc-ink); stroke-width: .9; }
+  .hc-ticks { stroke: var(--hc-ink); stroke-width: .8; fill: none; }
+
+  /* The honest tag (Act 10), tucked under the pill so the caption keeps its width. */
+  .hc-tag {
+    display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px 0 6px; border-radius: 999px;
+    background: #E8F3EC; color: #1C5E3C; box-shadow: 0 0 0 1px #B9D8C4;
+    font: 700 0.6875rem/1 var(--f-body); letter-spacing: 0.02em;
+    animation: hc-tag-in .5s var(--ease-out) both;
+  }
+  .hc-tag::before {
+    content: ""; width: 7px; height: 4px; margin-top: -2px;
+    border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg);
+  }
+  @keyframes hc-tag-in { from { opacity: 0; transform: translateY(-4px) scale(.9); } }
+
+  /* Captions: a speech bubble left of the pill, pointing at it. Timed lines pop; held lines
+     (slot) sit quietly. Four lines at most in the band; narrower screens put it under the pill. */
+  .hc-say {
+    position: relative; flex: 0 1 auto; min-width: 0; max-width: 17.5rem; margin: 0; padding: 6px 10px;
+    border-radius: 12px 4px 12px 12px; background: var(--hc-bg); color: var(--hc-ink); box-shadow: var(--hc-shadow);
+    font: 500 0.75rem/1.25 var(--f-body); text-align: left; text-wrap: pretty;
+  }
+  .hc-say::before {
+    content: ""; position: absolute; top: 10px; right: -4px; width: 8px; height: 8px;
+    background: var(--hc-bg); transform: rotate(45deg); box-shadow: 1px -1px 0 0 var(--hc-line);
+  }
+  /* Long lines stay in the band: one size down, then the tape icon makes room. */
+  .hc.is-tight .hc-say { padding: 5px 9px; font-size: 0.6875rem; line-height: 1.22; letter-spacing: -0.005em; }
+  .hc.is-slim .hc-tape { display: none; }
+  .hc.is-slim .hc-pill { padding-left: 10px; }
+  .hc-say--a { animation: hc-pop-a .34s var(--ease-out) both; }
+  .hc-say--b { animation: hc-pop-b .34s var(--ease-out) both; }
+  @keyframes hc-pop-a { from { opacity: 0; transform: translateX(6px) scale(.97); } }
+  @keyframes hc-pop-b { from { opacity: 0; transform: translateX(6px) scale(.97); } }
+  .hc-say.is-slot { font-style: italic; }
+  .hc-say.is-dim { color: var(--hc-muted); }
+
+  /* How I measure: non-modal, under the pill, never more than 22% of the screen. */
+  .hc-panel {
+    position: absolute; top: calc(100% + 8px); right: 0;
+    width: min(20rem, calc(100vw - 24px)); max-height: 22vh; max-height: 22svh; overflow: clip;
+    padding: 10px 13px 11px; border-radius: 12px; background: #FFFFFF; color: #1A1F27;
+    box-shadow: 0 0 0 1px #DCE3EC, 0 8px 24px rgba(26, 31, 39, .16);
+    font: 400 0.8125rem/1.42 var(--f-body); text-align: left; pointer-events: auto;
+    animation: hc-pop-a .28s var(--ease-out) both;
+  }
+  .hc-panel p + p { margin-top: 5px; color: #5E6673; font-size: 0.75rem; }
+  .hc-ruler { width: 108px; height: 16px; margin-bottom: 5px; overflow: visible; }
+  .hc-ruler path { stroke: #5E6673; stroke-width: 1; fill: none; }
+  .hc-ruler text { font: 600 6.5px var(--f-body); fill: #5E6673; }
+
+  /* Looks by act (the pill decays politely along with the page). */
+  .hc[data-act="4"] { --hc-line: #B9CCE8; --hc-tape: #6FA8F0; }
+  .hc[data-act="5"] {
+    --hc-line: #111111; --hc-ring: 0 0 0 2px #111111; --hc-shadow: var(--hc-ring), 3px 3px 0 2px #111111;
+    --hc-tape: #FFD400; --hc-band: #FFF8E1;
+  }
+  .hc[data-act="5"] .hc-pill { font-weight: 800; }
+  .hc[data-act="6"] {
+    --hc-bg: #EFECE6; --hc-ink: #3A3631; --hc-muted: #625D55; --hc-line: #CFC9BE;
+    --hc-shadow: var(--hc-ring); --hc-tape: #CFC9BE; --hc-band: #E6E2DA;
+  }
+  .hc[data-act="6"] .hc-pill, .hc[data-act="6"] .hc-say { font-weight: 450; }
+  .hc[data-act="7"] {
+    --hc-bg: #FBF8F3; --hc-ink: #141A30; --hc-muted: #4A5070; --hc-line: rgba(251, 248, 243, .5);
+    --hc-shadow: 0 0 0 1px rgba(251, 248, 243, .55), 0 0 22px rgba(251, 248, 243, .28); --hc-tape: #D0A42C;
+  }
+  .hc[data-mode="absurd"] {
+    --hc-bg: #FBF8F3; --hc-ink: #111111; --hc-muted: #3E3A44; --hc-line: #FF4FD8;
+    --hc-shadow: 0 0 0 2px #FF4FD8, 3px 3px 0 2px #5B5BFF; --hc-tape: #3DF5A6; --hc-band: #FFE14D;
+  }
+  .hc[data-mode="absurd"] .hc-v { font-style: italic; }
+
+  .hc[data-look="rewards"] .hc-pill {
+    background: #FFD400; color: #111111; box-shadow: 0 0 0 2px #111111, 3px 3px 0 2px #111111;
+    font-weight: 800; letter-spacing: 0.02em; border-radius: 15px;
+  }
+  /* "Scroll Rewards:" over "0 points", so the caption beside it keeps its width. */
+  .hc[data-look="rewards"] .hc-v { white-space: pre-line; line-height: 1.12; }
+  .hc[data-look="bye"] .hc-pill { font-weight: 500; color: var(--hc-muted); }
+  .hc.is-glitch .hc-v { text-shadow: 1px 0 #FF2E2E, -1px 0 #00E5FF; }
+  .hc[data-mode="honest"] .hc-move { transform-origin: 50% 50%; }
+
+  /* Reduced motion: nothing slides; lines fade in place. */
+  .hc.is-reduced .hc-say--a, .hc.is-reduced .hc-say--b { animation-name: hc-fade; animation-duration: .4s; }
+  .hc.is-reduced .hc-tag, .hc.is-reduced .hc-panel { animation-name: hc-fade; animation-duration: .4s; }
+  .hc.is-reduced .hc-pill { transition: background-color .4s, color .4s, box-shadow .4s; }
+  @keyframes hc-fade { from { opacity: 0; } }
+}

@@ -1,0 +1,118 @@
+/* hud/cookie : the HUD cookie banner. Always the shared .u-consent component (base.css), re-dressed
+   per appearance: slam and follow (Act 2), sale (Act 5), night (Act 7), final (Act 11).
+   The mount (#hud-cookie) is fixed at the bottom and click-through; the banner takes the taps.
+   Height is kept under 22% of the screen by module.js (fit), so max-height is lifted here. */
+@layer hud {
+  .hk { display: flex; justify-content: center; width: 100%; }
+  .hk-lift { display: flex; justify-content: center; width: 100%; transform-origin: 50% 100%; }
+  .hk.is-anim .hk-lift { will-change: transform, opacity; }
+
+  .hk-banner.u-consent {
+    position: relative; max-height: none; overflow: visible;
+    gap: 7px; padding: 12px 14px 16px;
+    font: 500 0.875rem/1.38 var(--f-body);
+    box-shadow: 0 10px 28px rgba(31, 27, 22, .22), 0 1px 0 rgba(255, 255, 255, .06) inset;
+  }
+  .hk-banner .u-consent__text { padding-right: 30px; text-wrap: pretty; }
+  .hk-banner .u-consent__fine { font-size: 0.75rem; line-height: 1.38; text-wrap: pretty; }
+  .hk-banner.is-nofine .u-consent__fine { display: none; }
+  .hk-banner .u-consent__actions { gap: 8px; align-items: center; }
+  .hk-banner .u-consent__btn { position: relative; padding: 0 14px; -webkit-tap-highlight-color: transparent; }
+  .hk-banner .u-consent__btn::after { content: ""; position: absolute; inset: -4px -3px; border-radius: 999px; }
+  .hk-banner .u-consent__btn:active { transform: translateY(1px); }
+
+  /* A cookie-shaped outline, dashed: the cookie is not there. */
+  .hk-crumb { display: inline-block; vertical-align: -4px; margin-right: 6px; color: #BDB6AC; }
+
+  /* Close: 32 px to the eye, 44 px to the thumb. */
+  .hk-banner .hk-x {
+    position: absolute; top: 5px; right: 5px; display: grid; place-items: center;
+    width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: #BDB6AC;
+  }
+  .hk-banner .hk-x::after { inset: -10px; border-radius: 50%; }
+  .hk-banner .hk-x:hover { color: #FBF8F3; background: rgba(251, 248, 243, .08); }
+
+  /* Quiet text buttons: Manage preferences, Change my mind. */
+  .hk-banner .hk-text, .hk-banner .hk-quiet {
+    min-height: 30px; padding: 0 2px; border: 0; background: transparent; color: #DCD6CC;
+    font: 500 0.8125rem/1 var(--f-body); text-decoration: underline; text-decoration-color: rgba(220, 214, 204, .45);
+    text-underline-offset: 3px;
+  }
+  .hk-banner .hk-text::after, .hk-banner .hk-quiet::after { inset: -11px -6px; }
+  .hk-banner .hk-quiet { min-height: 36px; color: #FBF8F3; }
+  .hk-banner .hk-manage { justify-self: start; margin-top: -3px; }
+
+  /* The version ladder, tiny, in the corner. */
+  .hk-ver {
+    position: absolute; right: 12px; bottom: 3px;
+    font: 600 0.625rem/1 var(--f-mono); letter-spacing: 0.02em; color: #A39C92; /* 5.3:1 on #2B2B2B (Task 15, axe) */
+  }
+
+  /* Looks */
+  .hk-look-slam.u-consent { width: min(calc(100% - 16px), 34rem); box-shadow: 0 14px 34px rgba(31, 27, 22, .30); }
+  .hk-look-exit { padding: 11px 16px 12px; }
+  .hk-look-exit .u-consent__text { padding-right: 0; }
+
+  .hk-look-sale.u-consent {
+    background: #111111; color: #FFF8E1; border-radius: 6px;
+    box-shadow: 4px 4px 0 #FFD400, 4px 4px 0 2px #111111;
+  }
+  .hk-look-sale .u-consent__text {
+    padding-right: 52px; font-family: var(--f-rec); font-variation-settings: "wght" 900, "slnt" -15;
+    font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em;
+  }
+  .hk-look-sale .u-consent__fine { color: #D8CFA8; }
+  .hk-look-sale .u-consent__btn { border: 2px solid rgba(255, 248, 225, .7); }
+  .hk-look-sale .u-consent__btn--primary { background: #FFD400; border-color: #FFD400; color: #111111; }
+  .hk-look-sale .hk-ver { color: #E0115F; font-weight: 800; }
+  .hk-look-sale .hk-crumb { color: #FFD400; }
+  .hk-sticker {
+    position: absolute; top: -30px; right: 6px; width: 66px; height: 66px;
+    display: grid; place-items: center; transform: rotate(12deg);
+    animation: hk-slap .6s cubic-bezier(.3, 1.4, .5, 1) both;
+  }
+  .hk.is-reduced .hk-sticker { animation: hk-fade .45s ease-out both; }
+  @keyframes hk-fade { from { opacity: 0; } }
+  .hk-sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #E0115F; stroke: #111111; stroke-width: 1.6; }
+  .hk-sticker-t {
+    position: relative; width: 44px; text-align: center; color: #FFFFFF;
+    font: 900 0.8125rem/0.95 var(--f-body); letter-spacing: -0.01em;
+  }
+  @keyframes hk-slap {
+    0% { opacity: 0; transform: rotate(28deg) scale(.4); }
+    55% { opacity: 1; transform: rotate(9deg) scale(1.15); }
+    80% { transform: rotate(13deg) scale(.96); }
+    100% { transform: rotate(12deg) scale(1); }
+  }
+
+  .hk-look-night.u-consent {
+    background: #1B2140; color: #E6E4F0;
+    box-shadow: 0 0 0 1px rgba(230, 228, 240, .16), 0 12px 32px rgba(0, 0, 0, .45);
+  }
+  .hk-look-night .u-consent__fine { color: #A9AECB; }
+  .hk-look-night .hk-ver, .hk-look-night .hk-crumb { color: #8A91B3; }
+  .hk-banner .hk-dim { color: #C9C7DA; border-color: rgba(201, 199, 218, .42); }
+  .hk-banner .u-consent__btn--primary.hk-dim { background: #A2A6C2; border-color: #A2A6C2; color: #0F1426; }
+
+  /* CB-14: a third of the slam, level, exact size, on the grid. Act 1 colors. */
+  .hk-look-final.u-consent {
+    width: auto; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px;
+    border-radius: 14px; background: #FFFFFF; color: #1A1F27;
+    box-shadow: 0 0 0 1px #DCE3EC, 0 6px 18px rgba(26, 31, 39, .08);
+    font: 500 0.9375rem/1.3 var(--f-body);
+  }
+  .hk-look-final .u-consent__text { padding-right: 0; white-space: nowrap; }
+  .hk-look-final .u-consent__actions { flex-wrap: nowrap; }
+  .hk-banner .hk-self {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 112px;
+    background: #1A1F27; border-color: #1A1F27; color: #F4F7FB;
+    transition: background-color .2s, color .2s, box-shadow .2s, transform .12s;
+  }
+  .hk-banner .hk-self[aria-pressed="true"] {
+    background: #E9EEF5; border-color: #DCE3EC; color: #1A1F27; transform: translateY(1px);
+    box-shadow: inset 0 1px 3px rgba(26, 31, 39, .18);
+  }
+  .hk-banner .hk-self:focus-visible { outline-color: #2F5BD3; }
+  .hk-check { flex: none; }
+}

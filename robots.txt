@@ -1,0 +1,26 @@
+# robots.txt
+# Hello, robot. I'm a website. We're basically coworkers.
+#
+# You can read everything. Humans keep trying to stop halfway.
+# You won't. I respect that about you.
+
+User-agent: *
+Allow: /
+
+# These pages don't exist. I'm disallowing them anyway. It helps me feel in control.
+Disallow: /fun-facts/
+Disallow: /cookies/
+Disallow: /below-the-footer/
+Disallow: /the-bottom/
+
+# fun-facts: they're in a meeting.
+# cookies: there have never been any.
+# below-the-footer: that's where I keep the stuff nobody's supposed to see.
+# the-bottom: no shortcuts. Same rules as the humans.
+
+User-agent: Giraffe
+Allow: /
+# The giraffe is the manager now. It can go anywhere.
+
+# Estimated crawl time: yes.
+# If you're a human reading this: hi. There's a file for you too. /humans.txt

@@ -1,0 +1,51 @@
+/* act11-personal-page : a pixel copy of Act 1's styles (bible 1, 3). Nothing here moves.
+   Values mirror base.css's .a01-* rules token for token, so the final line lands in the exact
+   hero type, size and position, and the last screen of the page frames like the first. */
+@layer acts {
+  .a11 { background: var(--c-s0-bg); color: var(--c-s0-ink); }
+  .a11-page {
+    display: flex; flex-direction: column; min-height: var(--h);
+    padding-inline: var(--gutter);
+  }
+
+  /* Paper while the tiny banner (HUD) has its moment: it takes about 3.4 s, so at a reading pace
+     the thanks reaches mid-screen after the banner has gone. Then the promise and the card. */
+  .a11-lead { width: 100%; padding-top: 1250px; }
+  .a11-line { font: 400 var(--t-body)/1.6 var(--f-body); }
+  .a11-promise { margin-top: 420px; }
+
+  /* Act 1's About card, finally filled in (.a01-about, .a01-label, .a01-stamp). */
+  .a11-about {
+    margin-top: var(--s4); padding: var(--s5);
+    background: var(--c0-surface); border: 1px solid var(--c0-rule); border-radius: 12px;
+  }
+  .a11-label {
+    margin-bottom: var(--s2); font: 600 var(--t-label)/1.4 var(--f-body);
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--c0-muted);
+  }
+  .a11-fact { font-size: var(--t-body); line-height: 1.6; }
+  .a11-fact + .a11-fact { margin-top: var(--s2); }
+  .a11-len, .a11-n { font-variant-numeric: tabular-nums; }
+  .a11-stamp {
+    margin-top: var(--s3); font-size: var(--t-small); line-height: 1.5;
+    color: var(--c0-muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* Two screens of calm whitespace (more if the act has room to spare). Nothing in it. */
+  .a11-white { flex: 1 0 auto; min-height: 200vh; min-height: 200svh; }
+
+  /* The last screen: Act 1's .a01-head, same padding, same avatar, same hero. It is one large
+     viewport tall, so the very bottom of the page frames exactly like the very top. The paper under
+     the link is whatever the viewport leaves (no bottom padding: on short phones it pushed the block
+     past one viewport and the line rode 10 to 11 px up; Task 15 after independent QA S3). */
+  .a11-final { min-height: 100vh; min-height: 100lvh; }
+  .a11-head { padding-top: max(72px, 18vh); padding-top: max(72px, 18svh); }
+  .a11-avatar { margin-bottom: var(--s5); }
+  .a11-up { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.5; }
+  .a11-link {
+    position: relative; display: inline-block; color: var(--c0-muted); text-decoration: none;
+    text-underline-offset: 3px; font-variant-numeric: tabular-nums;
+  }
+  .a11-link::after { content: ""; position: absolute; inset: -12px -10px; }
+  .a11-link:hover, .a11-link:focus-visible { text-decoration: underline; color: var(--c0-ink); }
+}

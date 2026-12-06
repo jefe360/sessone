@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 404. This page exists only to say that a page doesn't exist. It's a living. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Page not found</title>
+<meta name="theme-color" content="#F4F7FB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2235%25%22%20cy%3D%2230%25%22%20r%3D%2280%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238EC5FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232F5BD3%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-rounded%2C-apple-system%2CSegoe%20UI%2CRoboto%2CArial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%20transform%3D%22rotate(90%2032%2032)%22%3EJ%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: #F4F7FB; color: #1A1F27; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh;
+    font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: #FFE9A8; color: #1A1F27; }
+  :focus-visible { outline: 2px solid #2F5BD3; outline-offset: 2px; }
+  main { max-width: 36rem; margin: 0 auto; padding: max(72px, 18svh) 24px 48px; }
+  .face { width: 72px; height: 72px; display: block; margin-bottom: 24px; transform: rotate(90deg); }
+  .face text { font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  h1 {
+    margin: 0; font: 700 2.25rem/1.12 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.02em; text-wrap: balance;
+  }
+  p { margin: 0; }
+  .sub { margin-top: 12px; font-size: 1.1875rem; line-height: 1.5; color: #5E6673; }
+  .card { margin-top: 48px; padding: 24px; background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 12px; }
+  .card p + p { margin-top: 12px; }
+  code {
+    font: 500 0.95em ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    background: #F4F7FB; border: 1px solid #DCE3EC; border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere;
+  }
+  .home { display: inline-block; margin-top: 32px; padding: 10px 0; color: #5E6673; font-size: 0.875rem; text-decoration: none; }
+  .home:hover { color: #2F5BD3; text-decoration: underline; }
+  .rule { height: 1px; margin-top: 48px; background: #DCE3EC; }
+  .fine { margin-top: 16px; font-size: 0.75rem; line-height: 1.5; color: #5E6673; }
+  .print-only { display: none; }
+  @media (min-width: 900px) {
+    .face { width: 88px; height: 88px; }
+    h1 { font-size: 3rem; }
+    .sub { font-size: 1.25rem; }
+  }
+  @media print {
+    .home { display: none; }
+    .print-only { display: block; }
+    .print-only::after { content: "You printed a page that doesn\2019t exist. That\2019s a first for both of us."; }
+  }
+</style>
+<script type="module" src="/hud/eggs/404.js"></script>
+</head>
+<body>
+<main>
+  <svg class="face" viewBox="0 0 72 72" role="img" aria-label="The letter J, in a circle, lying down.">
+    <defs><radialGradient id="g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#8EC5FF"/><stop offset="1" stop-color="#2F5BD3"/></radialGradient></defs>
+    <circle cx="36" cy="36" r="36" fill="url(#g)"/>
+    <text x="36" y="48" text-anchor="middle" font-size="34">J</text>
+  </svg>
+  <h1>This page doesn’t exist.</h1>
+  <p class="sub">I looked everywhere. I even looked below the footer.</p>
+  <div class="card">
+    <p id="asked">You asked for a page I don’t have.</p>
+    <p id="line">That page doesn’t exist. Most pages don’t. It’s a big internet, and I’m only one very long page of it.</p>
+    <p>I only have one page. It’s very long. You might like it.</p>
+  </div>
+  <a class="home" href="/">↑ Jeff’s page</a>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="fine">Technically, a 404 is a ‘client error,’ which means the spec thinks this is your fault. I don’t. You typed something hopeful. That’s brave.</p>
+  <p class="fine">This page uses no cookies either. It’s a family tradition.</p>
+  <p class="fine print-only"></p>
+</main>
+</body>
+</html>
